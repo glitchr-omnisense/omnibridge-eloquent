@@ -5,6 +5,7 @@ namespace Omnibridge\Eloquent;
 use Doctrine\Common\Collections\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Omnibridge\Persistence\Lifecycle;
+use Omnibridge\Persistence\Schedule;
 use Omnibridge\Persistence\Snapshots;
 use Omnibridge\Persistence\UnitOfWork;
 use Omnibridge\Schema\Relation;
@@ -48,7 +49,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
  * What is not done is refused aloud (UnsupportedPersistence): an identifier generated otherwise than by the
  * database or the application, a composite identifier or join column.
  */
-final class EloquentUnitOfWork implements UnitOfWork, Snapshots
+final class EloquentUnitOfWork implements UnitOfWork, Snapshots, Schedule
 {
     private readonly Persister $persister;
 

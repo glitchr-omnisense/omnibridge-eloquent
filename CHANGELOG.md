@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1
+
+- **Fixed:** `EloquentUnitOfWork` declares `Omnibridge\Persistence\Schedule` (`Base\Contract\Schedule`), whose four
+  methods it had: a flush listener asking `$event->unitOfWork instanceof Schedule` (omnipack/restaurant's revisions,
+  omnipack/marketplace's order references, omnipack/forge's hours) was skipped on Eloquent, as omnibridge/doctrine's
+  unit of work declares it. `ScheduleTest`.
+
 ## 2.2.0
 
 - **The entities' lifecycle callbacks run on Eloquent** (`#[HasLifecycleCallbacks]` with `#[PrePersist]`,
