@@ -59,7 +59,7 @@ final class VersionableListener
     {
         $diffs = [];
         $candidates = $unitOfWork->scheduledUpdates();
-        foreach ($unitOfWork->scheduledCollectionUpdates() as [$owner]) {
+        foreach ($unitOfWork->scheduledCollectionUpdates() as ['entity' => $owner]) {
             $candidates[] = $owner;
         }
 

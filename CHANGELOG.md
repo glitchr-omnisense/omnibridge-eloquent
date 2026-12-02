@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2
+
+- `scheduledCollectionUpdates()` in Schedule's shape (`entity`, `field`, `added`, `removed`), as its interface and the
+  listeners reading it on either persistence expect (they read `entity`: on Eloquent they found nothing); the bridge's
+  own listeners read it so too. PHPStan without omnibridge/demo (the account lock's listener names its class).
+
 ## 2.2.1
 
 - **Fixed:** `EloquentUnitOfWork` declares `Omnibridge\Persistence\Schedule` (`Base\Contract\Schedule`), whose four

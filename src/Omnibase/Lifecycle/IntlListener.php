@@ -68,7 +68,7 @@ final class IntlListener
     private function onFlush(EloquentUnitOfWork $unitOfWork): void
     {
         $scheduled = [...$unitOfWork->scheduledInsertions(), ...$unitOfWork->scheduledUpdates()];
-        foreach ($unitOfWork->scheduledCollectionUpdates() as [$owner]) {
+        foreach ($unitOfWork->scheduledCollectionUpdates() as ['entity' => $owner]) {
             $scheduled[] = $owner;
         }
         $scheduled = array_filter(array_unique_object($scheduled), static fn ($entity) => $entity instanceof TranslationInterface || $entity instanceof TranslatableInterface);

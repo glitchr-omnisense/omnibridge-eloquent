@@ -24,3 +24,9 @@ parameters:
     bootstrapFiles:
         - tests/phpstan-bootstrap.php
     reportUnmatchedIgnoredErrors: false
+    # omnibridge/demo is a site's to install (omnisense/omnibase 7.4 moved the demonstration there): the account lock's
+    # listener names its class and is registered only where it is installed; the job installs the bridge without it.
+    ignoreErrors:
+        -
+            message: '#Base\\Demo\\#'
+            path: src/Omnibase/Lifecycle/DemoAccountLockListener.php

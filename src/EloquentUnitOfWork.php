@@ -79,7 +79,7 @@ final class EloquentUnitOfWork implements UnitOfWork, Snapshots, Schedule
     /** @var array<int, object> */
     private array $orphans = [];
 
-    /** @var array<string, array{0: object, 1: string, 2: mixed}> owner#property => the owner, the property, the collection: the to-many collections this flush finds changed */
+    /** @var array<string, array{entity: object, field: string, added: list<object>, removed: list<object>}> owner#property => the owner, the property, the members added and removed: the to-many collections this flush finds changed (Schedule's shape) */
     private array $collectionUpdates = [];
 
     /** @var array<int, array{0: string, 1: string, 2: object}> new entities met through an association that does not cascade */
@@ -385,7 +385,7 @@ final class EloquentUnitOfWork implements UnitOfWork, Snapshots, Schedule
      * The to-many collections the running flush found changed (Doctrine's getScheduledCollectionUpdates()): each
      * owner, property and collection - one changed since it was read, or one the application made holding elements.
      *
-     * @return list<array{0: object, 1: string, 2: mixed}>
+     * @return list<array{entity: object, field: string, added: list<object>, removed: list<object>}>
      */
     public function scheduledCollectionUpdates(): array
     {
@@ -769,7 +769,8 @@ final class EloquentUnitOfWork implements UnitOfWork, Snapshots, Schedule
             // Doctrine's scheduled collection updates: a collection changed since it was read (PersistentCollection's
             // isDirty()), or one the application made that holds an element (Doctrine wraps it, dirty unless empty).
             if ($value instanceof LazyCollection ? $value->isDirty() : [] !== $entries) {
-                $this->collectionUpdates[$oid.'#'.$relation->property] = [$entity, $relation->property, $value];
+                [$removedMembers, $addedMembers] = $this->collectionDiff($value, $originalCollection, isset($this->insertions[$oid]), $entries);
+                $this->collectionUpdates[$oid.'#'.$relation->property] = ['entity' => $entity, 'field' => $relation->property, 'added' => $addedMembers, 'removed' => $removedMembers];
             }
             $owningManyToMany = Relation::MANY_TO_MANY === $relation->kind && $relation->owning;
             $orphanRemoval = $this->cascades->orphanRemoval($map->className(), $relation);
