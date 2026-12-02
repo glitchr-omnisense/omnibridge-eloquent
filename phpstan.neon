@@ -21,6 +21,9 @@ parameters:
         - tests/Harness
         - tests/Site
         - tests/Support/Site
+        # Registered only with omnibridge/demo (omnisense/omnibase 7.4 moved the demonstration there), which the
+        # job does not install: its class is unknown here.
+        - src/Omnibase/Lifecycle/DemoAccountLockListener.php
     bootstrapFiles:
         - tests/phpstan-bootstrap.php
     reportUnmatchedIgnoredErrors: false
@@ -29,4 +32,4 @@ parameters:
     ignoreErrors:
         -
             message: '#Base\\Demo\\#'
-            path: src/Omnibase/Lifecycle/DemoAccountLockListener.php
+            path: src/Omnibase/Lifecycle/OmnibaseListeners.php
